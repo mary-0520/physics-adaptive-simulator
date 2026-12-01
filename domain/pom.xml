@@ -1,0 +1,10 @@
+<project xmlns="http://apache.org" xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="http://apache.org http://apache.org">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.poo.physics</groupId>
+        <artifactId>physics-adaptive-simulator</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>domain</artifactId>
+</project>
