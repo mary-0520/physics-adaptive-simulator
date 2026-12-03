@@ -1,5 +1,5 @@
-<project xmlns="http://apache.org" xmlns:xsi="http://w3.org"
-         xsi:schemaLocation="http://apache.org http://apache.org">
+﻿<project xmlns="https://apache.org" xmlns:xsi="http://w3.org"
+         xsi:schemaLocation="https://apache.org https://apache.org">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>com.poo.physics</groupId>
@@ -39,3 +39,4 @@
         </plugins>
     </build>
 </project>
+
