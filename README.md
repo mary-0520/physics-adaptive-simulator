@@ -1,28 +1,62 @@
-﻿# Simulador de Física Adaptable con Plugins Dinámicos (Java + Scala + SQL Server)
+﻿\# Simulador de Física Adaptable con Plugins Dinámicos (Java 21 + Scala 3 + MySQL)
 
-## Descripción del Problema
-Los motores de simulación física enfrentan un compromiso constante entre **velocidad de ejecución (FPS)** y **estabilidad numérica (conservación de energía)**. Este sistema adapta su algoritmo de integración física en tiempo de ejecución sin recompilar ni detener el núcleo, combinando **Java 21** y **Scala 3** mediante carga dinámica por **Reflection** y persistencia en **SQL Server**.
 
-## Arquitectura Multimódulo (Maven)
-- **plugin-api**: Define el contrato común (PhysicsIntegrator), la clase base (AbstractIntegrator) y los DTOs inmutables (PhysicsState, PhysicsInput, SimulationContext).
-- **domain**: Modelos de dominio físico.
-- **adaptive-core**: Motor de decisión (PluginSelector) y cargador dinámico seguro con validación de contrato (ReflectivePluginLoader).
-- **plugins-java**: Implementaciones en Java (EulerIntegrator para bajo rendimiento/FPS y VerletIntegrator para alta desviación energética).
-- **plugins-scala**: Implementación funcional de alta precisión en Scala 3 (RK4Integrator - Runge-Kutta de 4to orden).
-- **persistence**: Capa de acceso a datos con JDBC hacia Microsoft SQL Server (SimulationRepository y database.sql).
-- **launcher**: Orquestador principal (Main) que ejecuta los escenarios adaptables y registra las auditorías.
 
-## Requisitos Previos
-- **JDK 21** instalado y configurado en JAVA_HOME.
-- **Microsoft SQL Server** (instancia con TCP/IP habilitado y autenticación mixta).
-- Ejecutar el script persistence/database.sql en SQL Server Management Studio antes de iniciar.
+\## Descripción del Problema
 
-## Cómo Compilar y Ejecutar (con Maven Wrapper)
+Los motores de simulación física enfrentan un compromiso constante entre \*\*velocidad de ejecución (FPS)\*\* y \*\*estabilidad numérica (conservación de energía)\*\*. Este sistema adapta su algoritmo de integración física en tiempo de ejecución sin recompilar ni detener el núcleo, combinando \*\*Java 21\*\* y \*\*Scala 3\*\* mediante carga dinámica por \*\*Reflection\*\*, configuración externa en \*\*JSON\*\* y persistencia \*\*CRUD\*\* en \*\*MySQL\*\*.
 
-1. **Compilar todos los módulos (Java + Scala) y ejecutar pruebas unitarias:**
-   - Windows: mvnw.cmd clean test
-   - Linux / macOS: ./mvnw clean test
 
-2. **Ejecutar el simulador:**
-   - Windows: mvnw.cmd -pl launcher exec:java
-   - Linux / macOS: ./mvnw -pl launcher exec:java
+
+\## Arquitectura Multimódulo (Maven)
+
+\- \*\*plugin-api\*\*: Contrato común (`PhysicsIntegrator`), clase base (`AbstractIntegrator`) y DTOs inmutables (`PhysicsState`, `PhysicsInput`, `SimulationContext`).
+
+\- \*\*domain\*\*: Entidades del dominio físico.
+
+\- \*\*adaptive-core\*\*: Lector de configuración JSON (`AdaptiveConfig`), motor de decisión (`PluginSelector`) y cargador dinámico seguro por Reflexión (`ReflectivePluginLoader`).
+
+\- \*\*plugins-java\*\*: Implementaciones en Java (`EulerIntegrator` para bajo rendimiento/FPS y `VerletIntegrator` para alta desviación energética).
+
+\- \*\*plugins-scala\*\*: Implementación de alta precisión en Scala 3 (`RK4Integrator` - Runge-Kutta de 4to orden).
+
+\- \*\*persistence\*\*: Capa de acceso a datos JDBC hacia MySQL con operaciones CRUD completas (`SimulationRepository`).
+
+\- \*\*launcher\*\*: Orquestador principal (`Main`) que ejecuta los escenarios adaptables y audita el CRUD.
+
+
+
+\## Configuración, Base de Datos y Documentación
+
+\- \*\*Base de Datos (`db/schema.sql`)\*\*: Ejecutar el script en MySQL 8+ para crear `physics\_adaptive\_db` y la tabla `simulation\_logs`.
+
+\- \*\*Variables de Entorno (`.env.example`)\*\*: Configurar `DB\_URL`, `DB\_USER` y `DB\_PASS`.
+
+\- \*\*Reglas Adaptables (`config.json`)\*\*: Umbrales configurables de FPS y error energético.
+
+\- \*\*Diagramas UML (`docs/uml/class-diagram.puml`)\*\* y \*\*Doxygen (`Doxyfile`)\*\*.
+
+
+
+\## Cómo Compilar, Probar y Ejecutar (con Maven Wrapper)
+
+
+
+1\. \*\*Compilar todos los módulos, ejecutar pruebas unitarias (JUnit 5) y generar reporte de cobertura (JaCoCo):\*\*
+
+&#x20;  - Windows: `mvnw.cmd clean test`
+
+&#x20;  - Linux / macOS: `./mvnw clean test`
+
+&#x20;  \*(El reporte HTML de cobertura se genera en `adaptive-core/target/site/jacoco/index.html`)\*.
+
+
+
+2\. \*\*Ejecutar el simulador:\*\*
+
+&#x20;  - Windows: `mvnw.cmd -pl launcher exec:java`
+
+&#x20;  - Linux / macOS: `./mvnw -pl launcher exec:java`
+
+
+
