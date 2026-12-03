@@ -1,8 +1,7 @@
-﻿
-<?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="https://apache.org"
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://apache.org"
          xmlns:xsi="http://w3.org"
-         xsi:schemaLocation="https://apache.org https://apache.org">
+         xsi:schemaLocation="http://apache.org http://apache.org">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.poo.physics</groupId>
@@ -32,7 +31,7 @@
             <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter</artifactId>
-                <version>${junit.version}</version>
+                <version></version>
                 <scope>test</scope>
             </dependency>
         </dependencies>
@@ -75,7 +74,7 @@
                     <artifactId>scala-maven-plugin</artifactId>
                     <version>4.9.2</version>
                     <configuration>
-                        <scalaVersion>${scala.version}</scalaVersion>
+                        <scalaVersion></scalaVersion>
                         <args>
                             <arg>-release:21</arg>
                         </args>
@@ -90,4 +89,3 @@
         </pluginManagement>
     </build>
 </project>
-

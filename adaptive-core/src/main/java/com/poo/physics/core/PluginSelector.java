@@ -1,4 +1,4 @@
-package com.poo.physics.core;
+﻿package com.poo.physics.core;
 
 import com.poo.physics.api.SimulationContext;
 
@@ -19,9 +19,15 @@ public class PluginSelector {
                 "Regla 2 [Error > " + CONFIG.maxEnergyErrorPercent + "%]: Error energético alto (" + context.getEnergyErrorPercent() + "%), estabiliza."
             );
         }
+        if (context.isPrecisionMode()) {
+            return new SelectionDecision(
+                CONFIG.plugins.get("precision"),
+                "Regla 3 [Modo Precisión Activo]: Alta precisión con Runge-Kutta 4 (Scala)."
+            );
+        }
         return new SelectionDecision(
-            CONFIG.plugins.get("precision"),
-            "Regla 3 [Sistema Óptimo]: Alta precisión activa con Runge-Kutta 4 (Scala)."
+            CONFIG.plugins.get("stable"),
+            "Regla 4 [Modo Estándar Estable]: Integración estable con Verlet (Java)."
         );
     }
 }
