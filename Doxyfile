@@ -1,0 +1,9 @@
+﻿PROJECT_NAME           = "Simulador de Fisica Adaptable"
+PROJECT_NUMBER         = 1.0.0
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = plugin-api/src adaptive-core/src plugins-java/src plugins-scala/src persistence/src launcher/src
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+OPTIMIZE_OUTPUT_JAVA   = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO

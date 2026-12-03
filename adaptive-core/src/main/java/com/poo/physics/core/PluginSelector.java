@@ -4,23 +4,24 @@ import com.poo.physics.api.SimulationContext;
 
 public class PluginSelector {
     public record SelectionDecision(String className, String reason) {}
+    private static final AdaptiveConfig CONFIG = AdaptiveConfig.load("config.json");
 
     public static SelectionDecision select(SimulationContext context) {
-        if (context.getFps() < 30.0) {
+        if (context.getFps() < CONFIG.minFpsThreshold) {
             return new SelectionDecision(
-                "com.poo.physics.plugins.java.EulerIntegrator",
-                "FPS bajos (" + context.getFps() + " < 30): se prioriza velocidad de cálculo con Euler."
+                CONFIG.plugins.get("fast"),
+                "Regla 1 [FPS < " + CONFIG.minFpsThreshold + "]: FPS bajos (" + context.getFps() + "), prioriza velocidad."
             );
         }
-        if (context.getEnergyErrorPercent() > 5.0) {
+        if (context.getEnergyErrorPercent() > CONFIG.maxEnergyErrorPercent) {
             return new SelectionDecision(
-                "com.poo.physics.plugins.java.VerletIntegrator",
-                "Error de energía alto (" + context.getEnergyErrorPercent() + "% > 5%): se estabiliza con Verlet."
+                CONFIG.plugins.get("stable"),
+                "Regla 2 [Error > " + CONFIG.maxEnergyErrorPercent + "%]: Error energético alto (" + context.getEnergyErrorPercent() + "%), estabiliza."
             );
         }
         return new SelectionDecision(
-            "com.poo.physics.plugins.scala.RK4Integrator",
-            "Sistema estable y modo precisión activo: se usa Runge-Kutta 4 en Scala."
+            CONFIG.plugins.get("precision"),
+            "Regla 3 [Sistema Óptimo]: Alta precisión activa con Runge-Kutta 4 (Scala)."
         );
     }
 }

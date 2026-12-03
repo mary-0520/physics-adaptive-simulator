@@ -1,0 +1,9 @@
+﻿{
+  "minFpsThreshold": 30.0,
+  "maxEnergyErrorPercent": 5.0,
+  "plugins": {
+    "fast": "com.poo.physics.plugins.java.EulerIntegrator",
+    "stable": "com.poo.physics.plugins.java.VerletIntegrator",
+    "precision": "com.poo.physics.plugins.scala.RK4Integrator"
+  }
+}

@@ -1,0 +1,36 @@
+﻿@startuml
+interface PhysicsIntegrator {
+  +id(): String
+  +supports(context: SimulationContext): Boolean
+  +nextState(current: PhysicsState, input: PhysicsInput): PhysicsState
+}
+abstract class AbstractIntegrator {
+  #validate(current: PhysicsState, input: PhysicsInput): void
+}
+class EulerIntegrator
+class VerletIntegrator
+class RK4Integrator <<Scala>>
+class AdaptiveConfig {
+  +minFpsThreshold: double
+  +maxEnergyErrorPercent: double
+  +load(path: String): AdaptiveConfig
+}
+class PluginSelector {
+  +select(context: SimulationContext): SelectionDecision
+}
+class ReflectivePluginLoader {
+  +load(className: String): PhysicsIntegrator
+}
+class SimulationRepository {
+  +saveLog(...): int
+  +getAllLogs(): List<String>
+  +updateDecisionReason(id: int, reason: String): boolean
+  +deleteLog(id: int): boolean
+}
+PhysicsIntegrator <|.. AbstractIntegrator
+AbstractIntegrator <|-- EulerIntegrator
+AbstractIntegrator <|-- VerletIntegrator
+AbstractIntegrator <|-- RK4Integrator
+PluginSelector ..> AdaptiveConfig
+ReflectivePluginLoader ..> PhysicsIntegrator
+@enduml

@@ -17,7 +17,7 @@ public class Main {
             new SimulationContext(60.0, 0.5, true)
         );
 
-        System.out.println("=== INICIANDO SIMULADOR DE FÍSICA ADAPTABLE ===\n");
+        System.out.println("=== INICIANDO SIMULADOR DE FÍSICA ADAPTABLE (MYSQL + JSON) ===\n");
 
         for (int i = 0; i < scenarios.size(); i++) {
             SimulationContext ctx = scenarios.get(i);
@@ -44,11 +44,21 @@ public class Main {
                     next.velocity()
                 );
                 System.out.println();
-
             } catch (Exception e) {
                 System.err.println("Error en simulación: " + e.getMessage());
             }
         }
+
+        // Demostración CRUD completo (READ, UPDATE, DELETE)
+        System.out.println("=== AUDITORÍA CRUD EN MYSQL ===");
+        int tempId = repository.saveLog(30.0, 2.0, "Test-CRUD", "Registro temporal", 0.0, 0.0);
+        if (tempId > 0) {
+            boolean updated = repository.updateDecisionReason(tempId, "Actualizado via CRUD");
+            System.out.println("MySQL (UPDATE) -> ID " + tempId + " actualizado: " + updated);
+            boolean deleted = repository.deleteLog(tempId);
+            System.out.println("MySQL (DELETE) -> ID " + tempId + " eliminado: " + deleted);
+        }
+        System.out.println("\nRegistros persistentes actuales en MySQL (READ):");
+        repository.getAllLogs().forEach(System.out::println);
     }
 }
-
