@@ -44,9 +44,9 @@ Los motores de simulación física enfrentan un compromiso constante entre \*\*v
 
 1\. \*\*Compilar todos los módulos, ejecutar pruebas unitarias (JUnit 5) y generar reporte de cobertura (JaCoCo):\*\*
 
-&#x20;  - Windows: `mvnw.cmd clean test`
+&#x20;  - Windows: `mvnw.cmd clean verify`
 
-&#x20;  - Linux / macOS: `./mvnw clean test`
+&#x20;  - Linux / macOS: `./mvnw clean verify`
 
 &#x20;  \*(El reporte HTML de cobertura se genera en `adaptive-core/target/site/jacoco/index.html`)\*.
 
