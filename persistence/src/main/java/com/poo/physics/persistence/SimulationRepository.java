@@ -1,4 +1,4 @@
-﻿
+
 package com.poo.physics.persistence;
 
 import java.sql.*;

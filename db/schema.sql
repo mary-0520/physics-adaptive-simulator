@@ -1,4 +1,4 @@
-﻿CREATE DATABASE IF NOT EXISTS physics_adaptive_db;
+CREATE DATABASE IF NOT EXISTS physics_adaptive_db;
 USE physics_adaptive_db;
 
 CREATE TABLE IF NOT EXISTS simulation_logs (

@@ -1,4 +1,4 @@
-﻿package com.poo.physics.core;
+package com.poo.physics.core;
 
 import com.poo.physics.api.SimulationContext;
 

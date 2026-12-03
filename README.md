@@ -1,4 +1,4 @@
-﻿\# Simulador de Física Adaptable con Plugins Dinámicos (Java 21 + Scala 3 + MySQL)
+\# Simulador de Física Adaptable con Plugins Dinámicos (Java 21 + Scala 3 + MySQL)
 
 
 

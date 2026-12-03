@@ -1,4 +1,4 @@
-﻿{
+{
   "minFpsThreshold": 30.0,
   "maxEnergyErrorPercent": 5.0,
   "plugins": {
