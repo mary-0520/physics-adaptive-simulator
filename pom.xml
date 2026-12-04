@@ -20,7 +20,18 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <scala.version>3.3.4</scala.version>
+        <junit.version>5.10.2</junit.version>
     </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>5.10.2</version>
+                <scope>test</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
     <build>
         <plugins>
             <plugin>
@@ -45,7 +56,10 @@
                     <groupId>net.alchim31.maven</groupId>
                     <artifactId>scala-maven-plugin</artifactId>
                     <version>4.9.2</version>
-                    <configuration><scalaVersion>3.3.4</scalaVersion><args><arg>-release:21</arg></args></configuration>
+                    <configuration>
+                        <scalaVersion>3.3.4</scalaVersion>
+                        <args><arg>-release:21</arg></args>
+                    </configuration>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
