@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        ParticleBody body = new ParticleBody("Proyectil-Prueba", 2.0, 9.8);
+        ParticleBody body = new ParticleBody("Cuerpo-Dinamico", 2.0, 9.8);
         PhysicsState initialState = new PhysicsState(10.0, 5.0);
         PhysicsInput input = new PhysicsInput(body.getMass(), -9.8, 0.1);
         SimulationRepository repository = new SimulationRepository();
@@ -21,33 +21,33 @@ public class Main {
             new SimulationContext(60.0, 0.5, true)
         );
 
-        System.out.println("=== INICIANDO SIMULADOR DE FÍSICA ADAPTABLE (MYSQL + JSON) ===\n");
+        System.out.println("=== INICIANDO SIMULADOR DE FISICA ADAPTABLE ===\n");
 
         for (int i = 0; i < scenarios.size(); i++) {
             SimulationContext ctx = scenarios.get(i);
             System.out.println("--- Escenario " + (i + 1) + " ---");
 
             try {
-                long startTime = System.nanoTime();
+                long t0 = System.nanoTime();
                 PluginSelector.SelectionDecision decision = PluginSelector.select(ctx);
                 PhysicsIntegrator integrator = ReflectivePluginLoader.load(decision.className());
                 PhysicsState next = integrator.nextState(initialState, input);
-                long elapsedNs = System.nanoTime() - startTime;
+                long elapsedNs = System.nanoTime() - t0;
 
                 double elapsedMs = Math.max(0.001, elapsedNs / 1_000_000.0);
-                double measuredFps = Math.min(240.0, 1000.0 / elapsedMs);
+                double realFps = Math.min(240.0, 1000.0 / elapsedMs);
                 double finalEnergy = body.totalMechanicalEnergy(next.position(), next.velocity());
-                double energyErrorPct = Math.abs((finalEnergy - initialEnergy) / initialEnergy) * 100.0;
+                double realEnergyErrorPct = Math.abs((finalEnergy - initialEnergy) / initialEnergy) * 100.0;
 
                 System.out.println("Algoritmo -> " + integrator.id());
                 System.out.println("Motivo -> " + decision.reason());
-                System.out.printf("Métricas Reales -> Tiempo: %.3f ms | FPS Medidos: %.1f | Error Energía: %.4f%%%n",
-                        elapsedMs, measuredFps, energyErrorPct);
-                System.out.println("Resultado -> " + next);
+                System.out.printf("Metricas Reales -> Tiempo: %.3f ms | FPS Reales: %.1f | Error Energetico Real: %.4f%%%n",
+                        elapsedMs, realFps, realEnergyErrorPct);
+                System.out.println("Estado Final -> " + next);
 
                 repository.saveLog(
-                    measuredFps,
-                    energyErrorPct,
+                    realFps,
+                    realEnergyErrorPct,
                     integrator.id(),
                     decision.reason(),
                     next.position(),
@@ -55,11 +55,11 @@ public class Main {
                 );
                 System.out.println();
             } catch (Exception e) {
-                System.err.println("Error en simulación: " + e.getMessage());
+                System.err.println("Error en escenario: " + e.getMessage());
             }
         }
 
-        System.out.println("=== AUDITORÍA CRUD EN MYSQL ===");
+        System.out.println("=== VERIFICACION CRUD EN MYSQL ===");
         int tempId = repository.saveLog(60.0, 0.1, "Test-CRUD", "Registro temporal", 0.0, 0.0);
         if (tempId > 0) {
             System.out.println("MySQL (UPDATE) -> " + repository.updateDecisionReason(tempId, "Actualizado CRUD"));
