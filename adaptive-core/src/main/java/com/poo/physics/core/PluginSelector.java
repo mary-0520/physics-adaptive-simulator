@@ -7,27 +7,27 @@ public class PluginSelector {
     private static final AdaptiveConfig CONFIG = AdaptiveConfig.load("config.json");
 
     public static SelectionDecision select(SimulationContext context) {
-        if (context.isPrecisionMode()) {
+        if (context.getEnergyErrorPercent() > CONFIG.maxEnergyErrorPercent) {
             return new SelectionDecision(
-                CONFIG.plugins.get("precision"),
-                "Prioridad 1 [Modo Precision]: Integracion de alta exactitud con Runge-Kutta 4 (Scala)."
+                CONFIG.plugins.get("stable"),
+                "Prioridad 1 [Error > " + CONFIG.maxEnergyErrorPercent + "%]: Error energetico alto (" + String.format("%.2f", context.getEnergyErrorPercent()) + "%), estabiliza con Verlet."
             );
         }
         if (context.getFps() < CONFIG.minFpsThreshold) {
             return new SelectionDecision(
                 CONFIG.plugins.get("fast"),
-                "Prioridad 2 [FPS < " + CONFIG.minFpsThreshold + "]: Rendimiento bajo (" + context.getFps() + " FPS), prioriza velocidad con Euler."
+                "Prioridad 2 [FPS < " + CONFIG.minFpsThreshold + "]: Rendimiento bajo (" + String.format("%.1f", context.getFps()) + " FPS), prioriza velocidad con Euler."
             );
         }
-        if (context.getEnergyErrorPercent() > CONFIG.maxEnergyErrorPercent) {
+        if (context.isPrecisionMode()) {
             return new SelectionDecision(
-                CONFIG.plugins.get("stable"),
-                "Prioridad 3 [Error > " + CONFIG.maxEnergyErrorPercent + "%]: Error energetico alto (" + context.getEnergyErrorPercent() + "%), estabiliza con Verlet."
+                CONFIG.plugins.get("precision"),
+                "Prioridad 3 [Modo Precision]: Integracion exacta con Runge-Kutta 4 (Scala)."
             );
         }
         return new SelectionDecision(
             CONFIG.plugins.get("stable"),
-            "Prioridad 4 [Operacion Normal]: Estabilidad numerica con Verlet (Java)."
+            "Operacion normal estable con Verlet (Java)."
         );
     }
 }
