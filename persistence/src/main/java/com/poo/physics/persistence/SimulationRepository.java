@@ -1,8 +1,13 @@
 package com.poo.physics.persistence;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class SimulationRepository {
     private final String url;
@@ -10,14 +15,38 @@ public class SimulationRepository {
     private final String pass;
 
     public SimulationRepository() {
-        this.url = System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/physics_adaptive_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
-        this.user = System.getenv().getOrDefault("DB_USER", "root");
-        this.pass = System.getenv("DB_PASS");
+        Map<String, String> dotEnv = loadDotEnv();
+        this.url = resolveVar("DB_URL", dotEnv);
+        this.user = resolveVar("DB_USER", dotEnv);
+        this.pass = resolveVar("DB_PASS", dotEnv);
+    }
+
+    private static String resolveVar(String key, Map<String, String> dotEnv) {
+        String envVal = System.getenv(key);
+        if (envVal != null && !envVal.isBlank()) return envVal.trim();
+        return dotEnv.get(key);
+    }
+
+    private static Map<String, String> loadDotEnv() {
+        Map<String, String> map = new HashMap<>();
+        Path envPath = Path.of(".env");
+        if (Files.exists(envPath)) {
+            try {
+                for (String line : Files.readAllLines(envPath)) {
+                    String trimmed = line.trim();
+                    if (!trimmed.isEmpty() && !trimmed.startsWith("#") && trimmed.contains("=")) {
+                        String[] parts = trimmed.split("=", 2);
+                        map.put(parts[0].trim(), parts[1].trim());
+                    }
+                }
+            } catch (IOException ignored) {}
+        }
+        return map;
     }
 
     private Connection getConnection() throws SQLException {
-        if (pass == null || pass.isBlank()) {
-            throw new SQLException("Variable de entorno DB_PASS no configurada. Configure DB_URL, DB_USER y DB_PASS antes de conectar.");
+        if (url == null || url.isBlank() || user == null || user.isBlank() || pass == null || pass.isBlank()) {
+            throw new SQLException("Variables de entorno DB_URL, DB_USER y DB_PASS no configuradas.");
         }
         return DriverManager.getConnection(url, user, pass);
     }
