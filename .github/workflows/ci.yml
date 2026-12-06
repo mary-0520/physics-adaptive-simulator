@@ -1,0 +1,45 @@
+name: Build, Test & Verify Simulation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root_ci_password
+          MYSQL_DATABASE: physics_adaptive_db
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Initialize MySQL Schema
+        run: mysql -h 127.0.0.1 -u root -proot_ci_password < db/schema.sql
+
+      - name: Run Maven Clean Verify (JUnit 5 + JaCoCo)
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/physics_adaptive_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+          DB_USER: root
+          DB_PASS: root_ci_password
+        run: chmod +x mvnw && ./mvnw clean verify
+
+      - name: Run Adaptive Physics Simulator
+        env:
+          DB_URL: jdbc:mysql://127.0.0.1:3306/physics_adaptive_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+          DB_USER: root
+          DB_PASS: root_ci_password
+        run: ./mvnw -pl launcher exec:java
