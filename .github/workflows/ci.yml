@@ -28,14 +28,14 @@ jobs:
           distribution: 'temurin'
 
       - name: Initialize MySQL Schema
-        run: mysql -h 127.0.0.1 -u root -proot_ci_password < db/schema.sql
+        run: mysql -h 127.0.0.1 -P 3306 -u root -proot_ci_password < db/schema.sql
 
-      - name: Run Maven Clean Verify (JUnit 5 + JaCoCo)
+      - name: Run Maven Clean Install & Verify (JUnit 5 + JaCoCo)
         env:
           DB_URL: jdbc:mysql://127.0.0.1:3306/physics_adaptive_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
           DB_USER: root
           DB_PASS: root_ci_password
-        run: chmod +x mvnw && ./mvnw clean verify
+        run: chmod +x mvnw && ./mvnw clean install
 
       - name: Run Adaptive Physics Simulator
         env:
