@@ -34,7 +34,7 @@ Los motores de simulación física enfrentan un compromiso constante entre \*\*v
 
 \- \*\*Reglas Adaptables (`config.json`)\*\*: Umbrales configurables de FPS y error energético.
 
-\- \*\*Diagramas UML (`docs/uml/class-diagram.puml`)\*\* y \*\*Doxygen (`Doxyfile`)\*\*.
+\- \*\*Diagramas UML (`docs/diagrams/class-diagram.puml`)\*\* y \*\*Doxygen (`Doxyfile`)\*\*.
 
 
 
