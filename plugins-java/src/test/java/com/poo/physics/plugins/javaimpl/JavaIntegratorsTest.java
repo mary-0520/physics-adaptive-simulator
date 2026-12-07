@@ -18,6 +18,6 @@ class JavaIntegratorsTest {
         PhysicsIntegrator verlet = new VerletIntegrator();
         PhysicsState nextVerlet = verlet.nextState(initial, input);
         assertEquals("Verlet-Java", verlet.id());
-        assertTrue(nextVerlet.position() < 10.0);
+        assertEquals(-0.98, nextVerlet.velocity(), 0.0001);
     }
 }
