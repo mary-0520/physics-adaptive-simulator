@@ -1,4 +1,4 @@
-package com.poo.physics.plugins.javaimpl;
+package com.poo.physics.plugins.java;
 
 import com.poo.physics.api.*;
 import org.junit.jupiter.api.Test;
